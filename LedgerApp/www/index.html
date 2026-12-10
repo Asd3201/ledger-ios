@@ -32,9 +32,11 @@ body{color:#171a1f;font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",
 .field:last-child{border-bottom:0}
 .field>span{font-size:14.5px;color:#40474f;flex:0 0 auto}
 .field>em{font-style:normal;font-size:11.5px;color:#a3a9b3;margin-left:auto;margin-right:2px}
-input[type=number],input[type=month],input[type=text],input[type=date]{border:0;outline:0;background:#f4f6f9;border-radius:9px;padding:9px 11px;font-family:inherit;font-size:15px;color:#171a1f;text-align:right}
-.field input{width:148px;text-align:right}
+input[type=number],input[type=month],input[type=text],input[type=date],select{border:0;outline:0;background:#f4f6f9;border-radius:9px;padding:9px 11px;font-family:inherit;font-size:15px;color:#171a1f;text-align:right}
+.field input,.field select{width:148px;text-align:right}
+.field select{background-image:linear-gradient(45deg,transparent 50%,#98a0ab 50%),linear-gradient(135deg,#98a0ab 50%,transparent 50%);background-position:calc(100% - 15px) 54%,calc(100% - 10px) 54%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:28px}
 input[type=date]{text-align:left;font-size:13.5px}
+input[type=text].wide{width:100%;text-align:left}
 .sw{position:relative;width:48px;height:28px;flex:0 0 48px}
 .sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;z-index:2}
 .sw i{position:absolute;left:0;right:0;top:0;bottom:0;background:#dde2e8;border-radius:14px;transition:.18s}
@@ -54,6 +56,8 @@ input[type=date]{text-align:left;font-size:13.5px}
 .a-date{width:126px;flex:0 0 126px}
 .a-amt{flex:1;min-width:0;text-align:right}
 input.a-note{width:100%;margin-top:8px;text-align:left;font-size:13.5px;padding-left:12px}
+.adv-foot{display:flex;justify-content:flex-end;margin-top:6px}
+.iou{border:0;background:#eff7f4;color:#12674f;font-size:12px;padding:5px 12px;border-radius:9px;font-family:inherit}
 .x{border:0;background:#f4f6f9;color:#9aa1ab;width:30px;height:30px;border-radius:50%;font-size:13px;flex:0 0 30px;font-family:inherit}
 .empty-s{text-align:center;color:#aeb4bd;font-size:13px;padding:16px 0}
 .empty{text-align:center;color:#a8aeb8;font-size:13.5px;padding:44px 24px;line-height:1.9}
@@ -61,6 +65,7 @@ input.a-note{width:100%;margin-top:8px;text-align:left;font-size:13.5px;padding-
 .btn:active{opacity:.8}
 .btn.primary{background:#177d63;color:#fff;font-weight:600;box-shadow:0 4px 12px rgba(23,125,99,.26)}
 .btn.ghost{background:#eff7f4;color:#12674f}
+.btn.line{background:#fff;color:#177d63;border:1px solid #cfe6dd;box-shadow:none}
 .btn.danger{color:#cf4038;background:#fdf2f1}
 .hint{margin:8px 20px;font-size:12.5px;color:#98a0ab;line-height:1.7}
 .fab{position:fixed;right:18px;bottom:84px;width:54px;height:54px;border-radius:50%;border:0;background:#177d63;color:#fff;font-size:27px;line-height:1;font-family:inherit;box-shadow:0 8px 20px rgba(23,125,99,.4)}
@@ -77,6 +82,34 @@ input.a-note{width:100%;margin-top:8px;text-align:left;font-size:13.5px;padding-
 .tbl .c2{flex:1;text-align:right}
 .tbl .c3{flex:1;text-align:right;color:#cf4038}
 .tbl .c4{flex:1.1;text-align:right;font-weight:500}
+/* 垫资 */
+.seg{display:flex;gap:6px;margin:0 14px 10px}
+.seg button{flex:1;padding:9px 0;border-radius:10px;border:0;background:#fff;color:#6b7280;font-size:13px;font-family:inherit;box-shadow:0 1px 3px rgba(16,24,40,.06)}
+.seg button.on{background:#177d63;color:#fff;font-weight:600}
+.er{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #f1f3f6}
+.er:last-child{border-bottom:0}
+.ck{width:22px;height:22px;flex:0 0 22px;border-radius:7px;border:1.6px solid #d3dae2;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px}
+.ck.on{background:#177d63;border-color:#177d63}
+.er .e-mid{flex:1;min-width:0}
+.er .e-t1{font-size:14px;color:#2c333b;display:flex;gap:6px;align-items:center}
+.er .e-t2{font-size:11.5px;color:#98a0ab;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.er .e-amt{font-size:15.5px;font-weight:600;text-align:right;flex:0 0 auto}
+.er.done .e-amt{color:#9aa1ab;font-weight:500}
+.chip{display:inline-block;padding:1px 7px;border-radius:7px;background:#eef4f1;color:#12674f;font-size:11px;font-weight:400;flex:0 0 auto}
+.chip.gray{background:#f1f3f6;color:#98a0ab}
+.thumb{width:54px;height:54px;border-radius:10px;object-fit:cover;background:#f4f6f9;flex:0 0 54px}
+.act{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));background:rgba(255,255,255,.98);border-top:1px solid #e9edf2;padding:10px 14px;display:flex;gap:8px;align-items:center;z-index:6}
+.act .sum{flex:1;font-size:12.5px;color:#6b7280;line-height:1.35}
+.act .sum b{font-size:16px;color:#171a1f;display:block}
+.act button{border:0;border-radius:11px;padding:11px 14px;font-size:14px;font-family:inherit;background:#eff7f4;color:#12674f}
+.act button.main{background:#177d63;color:#fff;font-weight:600}
+.spacer{height:74px}
+.photo-box{border:1px dashed #d3dae2;border-radius:12px;padding:14px;text-align:center;color:#9aa1ab;font-size:13px;background:#fafbfc}
+.photo-box img{max-width:100%;border-radius:10px;display:block;margin:0 auto}
+.mask{position:fixed;left:0;right:0;top:0;bottom:0;background:rgba(12,18,24,.86);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:14px}
+.mask img{max-width:100%;max-height:72vh;border-radius:10px;background:#fff}
+.mask .tip{color:#fff;font-size:13px;opacity:.9;text-align:center;line-height:1.7}
+.mask button{border:0;border-radius:11px;padding:11px 22px;font-size:14px;font-family:inherit;background:#fff;color:#171a1f}
 /* ---- iOS 安全区适配 ---- */
 body{padding-top:env(safe-area-inset-top);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .nav{height:calc(62px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
@@ -87,6 +120,7 @@ input,select,textarea{-webkit-appearance:none;appearance:none;border-radius:9px}
 <div id="app"></div>
 <nav class="nav" id="nav">
   <a href="#/list" data-r="list"><svg viewBox="0 0 24 24"><path d="M4 5h16v2H4zm0 6h16v2H4zm0 6h10v2H4z"/></svg><span>明细</span></a>
+  <a href="#/exp" data-r="exp"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2h-2a2 2 0 0 0 0 4h2v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm12 4a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg><span>垫资</span></a>
   <a href="#/summary" data-r="summary"><svg viewBox="0 0 24 24"><path d="M5 20V10h3v10zm5.5 0V4h3v16zm5.5 0v-7h3v7z"/></svg><span>汇总</span></a>
   <a href="#/settings" data-r="settings"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm9 4c0 .6-.05 1.1-.14 1.6l2.02 1.58-1.9 3.3-2.4-.96c-.8.66-1.7 1.2-2.68 1.56L15.5 22h-3.9l-.4-2.5c-.98-.35-1.88-.9-2.68-1.56l-2.4.96-1.9-3.3L2.14 13.6A8.9 8.9 0 0 1 2 12c0-.6.05-1.1.14-1.6L.12 8.82l1.9-3.3 2.4.96c.8-.66 1.7-1.2 2.68-1.56L7.5 2h3.9l.4 2.5c.98.35 1.88.9 2.68 1.56l2.4-.96 1.9 3.3-2.02 1.58c.09.5.14 1 .14 1.6z"/></svg><span>设置</span></a>
 </nav>
@@ -95,6 +129,7 @@ input,select,textarea{-webkit-appearance:none;appearance:none;border-radius:9px}
 'use strict';
 var KEY='ledgerbook.v1';
 var DEFAULT_BASE=15000;
+var CATS=['材料','交通','餐费','住宿','工具','其他'];
 var store=loadStore();
 var listYear=(function(){
   var c=(new Date()).getFullYear();
@@ -105,15 +140,30 @@ var listYear=(function(){
 })();
 var draft=null;
 var sumFrom=null,sumTo=null;
+var expFilter='undone';
+var selExp={};
+var expDraft=null;
 
-/* ---------- 数据层 ---------- */
+/* ---------- 基础工具 ---------- */
 function pnum(v){var n=parseFloat(v);return isFinite(n)?n:0;}
 function r2(n){return Math.round(n*100)/100;}
 function pad(n){return n<10?('0'+n):(''+n);}
 function ymNow(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1);}
 function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
 function daysIn(ym){var p=(ym||'').split('-');var y=parseInt(p[0],10),m=parseInt(p[1],10);if(!y||!m)return 30;return new Date(y,m,0).getDate();}
+function uid(p){return (p||'a')+Math.random().toString(36).slice(2,9);}
+function $(id){return document.getElementById(id);}
+function setTxt(id,t){var e=$(id);if(e)e.textContent=t;}
+function esc(s){return (''+s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function fmt(n){
+  n=pnum(n);var neg=n<0;if(neg)n=-n;
+  var s=n.toFixed(2).split('.');
+  s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  return (neg?'-':'')+s[0]+'.'+s[1];
+}
+function shortDate(d){return d?d.replace(/-/g,'.'):'';}
 
+/* ---------- 数据层 ---------- */
 function readRaw(){
   try{
     if(typeof AndroidBridge!=='undefined'&&AndroidBridge.readData){
@@ -128,7 +178,7 @@ function loadStore(){
     var raw=readRaw();
     if(raw){var o=JSON.parse(raw);if(o&&o.months)return normalize(o);}
   }catch(e){}
-  return {v:1,base:DEFAULT_BASE,months:{}};
+  return {v:2,base:DEFAULT_BASE,profile:{name:'',company:''},months:{},expenses:[]};
 }
 function normalize(o){
   var base=pnum(o.base); if(base<=0)base=DEFAULT_BASE;
@@ -139,11 +189,18 @@ function normalize(o){
     var m=ms[k]||{},adv=[],src=m.advances||[];
     for(i=0;i<src.length;i++){
       var a=src[i]||{};
-      adv.push({id:a.id||('a'+Math.random().toString(36).slice(2,9)),date:a.date||'',amount:pnum(a.amount),note:a.note||''});
+      adv.push({id:a.id||uid('a'),date:a.date||'',amount:pnum(a.amount),note:a.note||''});
     }
     out[k]={month:k,base:pnum(m.base)||base,full:m.full!==false,attended:pnum(m.attended),advances:adv};
   }
-  return {v:1,base:base,months:out};
+  var ex=[],es=o.expenses||[];
+  for(i=0;i<es.length;i++){
+    var e=es[i]||{};
+    ex.push({id:e.id||uid('e'),date:e.date||'',amount:pnum(e.amount),cat:e.cat||'其他',note:e.note||'',photo:e.photo||'',done:!!e.done,doneDate:e.doneDate||''});
+  }
+  ex.sort(function(x,y){return (y.date||'').localeCompare(x.date||'');});
+  var pr=o.profile||{};
+  return {v:2,base:base,profile:{name:pr.name||'',company:pr.company||''},months:out,expenses:ex};
 }
 function persist(){
   var s=JSON.stringify(store);
@@ -156,7 +213,7 @@ function persist(){
   if(!ok){
     try{localStorage.setItem(KEY,s);ok=true;}catch(e){ok=false;}
   }
-  if(!ok)alert('保存失败，请检查手机存储空间');
+  if(!ok)alert('保存失败，可能是存储空间不足（票据照片较多时可先清理照片）');
   return ok;
 }
 function salaryOf(m){
@@ -170,17 +227,288 @@ function advOf(m){
   for(var i=0;i<a.length;i++)t+=pnum(a[i].amount);
   return r2(t);
 }
-function fmt(n){
-  n=pnum(n);var neg=n<0;if(neg)n=-n;
-  var s=n.toFixed(2).split('.');
-  s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');
-  return (neg?'-':'')+s[0]+'.'+s[1];
+function expTotals(){
+  var un=0,dn=0,unN=0,dnN=0;
+  for(var i=0;i<store.expenses.length;i++){
+    var e=store.expenses[i];
+    if(e.done){dn+=pnum(e.amount);dnN++;}else{un+=pnum(e.amount);unN++;}
+  }
+  return {un:r2(un),dn:r2(dn),unN:unN,dnN:dnN};
 }
-function esc(s){
-  return (''+s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});
+function expById(id){
+  for(var i=0;i<store.expenses.length;i++)if(store.expenses[i].id===id)return store.expenses[i];
+  return null;
 }
-function $(id){return document.getElementById(id);}
-function setTxt(id,t){var e=$(id);if(e)e.textContent=t;}
+
+/* ---------- 原生桥 ---------- */
+function iosBridge(n){
+  try{
+    if(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers[n])return window.webkit.messageHandlers[n];
+  }catch(e){}
+  return null;
+}
+function shareImage(dataUrl,filename){
+  var ih=iosBridge('shareImage');
+  if(ih){
+    try{ih.postMessage({dataUrl:dataUrl,filename:filename});return;}
+    catch(e){}
+  }
+  var m=document.createElement('div');
+  m.className='mask';
+  m.innerHTML='<img src="'+dataUrl+'"><div class="tip">长按图片可保存到相册<br>（在手机 App 里会自动打开分享面板，可直接发微信）</div><button>关闭</button>';
+  m.querySelector('button').onclick=function(){document.body.removeChild(m);};
+  document.body.appendChild(m);
+}
+
+/* ---------- 中文大写 ---------- */
+function fourToCN(seg){
+  var D='零壹贰叁肆伍陆柒捌玖',U=['','拾','佰','仟'];
+  var s='',z=false,started=false;
+  for(var i=0;i<4;i++){
+    var d=Math.floor(seg/Math.pow(10,3-i))%10,u=3-i;
+    if(d===0){if(started)z=true;}
+    else{if(z){s+='零';z=false;}s+=D.charAt(d)+U[u];started=true;}
+  }
+  return s;
+}
+function rmbUpper(n){
+  n=r2(pnum(n));
+  if(!n)return '零元整';
+  var neg=n<0;if(neg)n=-n;
+  var yuan=Math.floor(n),cents=Math.round((n-yuan)*100);
+  var jiao=Math.floor(cents/10),fen=cents%10;
+  var big=['','万','亿','万亿'],groups=[],t=yuan;
+  if(t===0){groups=[0];}else{while(t>0){groups.push(t%10000);t=Math.floor(t/10000);}}
+  var s='',needZero=false;
+  for(var i=groups.length-1;i>=0;i--){
+    var g=groups[i];
+    if(g===0){if(s)needZero=true;continue;}
+    if(s&&(needZero||g<1000)){if(!/零$/.test(s))s+='零';}
+    needZero=false;
+    s+=fourToCN(g)+big[i];
+  }
+  s=s.replace(/零+$/,'')||'零';
+  var out=s+'元',D='零壹贰叁肆伍陆柒捌玖';
+  if(cents===0)return (neg?'负':'')+out+'整';
+  if(jiao)out+=D.charAt(jiao)+'角';
+  else if(fen)out+='零';
+  out+=fen?(D.charAt(fen)+'分'):'整';
+  return (neg?'负':'')+out;
+}
+
+/* ---------- 画布出图 ---------- */
+var FONT='"PingFang SC","Heiti SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif';
+function setFont(g,size,bold){g.font=(bold?'600 ':'400 ')+size+'px '+FONT;}
+function mkCanvas(w,h){
+  var c=document.createElement('canvas');
+  c.width=w*2;c.height=h*2;
+  var g=c.getContext('2d');
+  g.scale(2,2);
+  g.fillStyle='#ffffff';g.fillRect(0,0,w,h);
+  g.textBaseline='alphabetic';
+  c.__w=w;c.__h=h;
+  return {c:c,g:g,w:w,h:h};
+}
+/* 按实际内容高度裁掉多余白边 */
+function finish(o,usedH){
+  var w=o.w,h=Math.max(160,Math.ceil(usedH));
+  var c2=document.createElement('canvas');
+  c2.width=w*2;c2.height=h*2;
+  var g2=c2.getContext('2d');
+  g2.fillStyle='#ffffff';g2.fillRect(0,0,c2.width,c2.height);
+  g2.drawImage(o.c,0,0,c2.width,c2.height,0,0,c2.width,c2.height);
+  c2.__w=w;c2.__h=h;
+  return {c:c2,g:g2,w:w,h:h};
+}
+function T(o,s,x,y,size,color,bold,align){
+  var g=o.g;
+  setFont(g,size,bold);
+  g.fillStyle=color||'#171a1f';
+  g.textAlign=align||'left';
+  g.fillText(s,x,y);
+}
+function HR(o,x1,y,x2,color){
+  var g=o.g;
+  g.strokeStyle=color||'#eef1f4';g.lineWidth=1;
+  g.beginPath();g.moveTo(x1,y+.5);g.lineTo(x2,y+.5);g.stroke();
+}
+function cut(o,s,max,size){
+  setFont(o.g,size||17,false);
+  if(o.g.measureText(s).width<=max)return s;
+  var r=s;
+  while(r.length>1&&o.g.measureText(r+'…').width>max)r=r.slice(0,-1);
+  return r+'…';
+}
+function wrap(o,s,maxLine,maxW,size){
+  setFont(o.g,size||24,false);
+  var out=[],line='';
+  for(var i=0;i<s.length;i++){
+    var ch=s.charAt(i);
+    if(o.g.measureText(line+ch).width>maxW&&line){
+      out.push(line);line=ch;
+      if(out.length>=maxLine)break;
+    }else line+=ch;
+  }
+  if(out.length<maxLine&&line)out.push(line);
+  return out;
+}
+
+/* 工资条 */
+function makePaySlip(m){
+  var adv=m.advances||[],rows=adv.length;
+  var o=mkCanvas(750,900+Math.max(1,rows)*54+430),g=o.g,W=750;
+  var grad=g.createLinearGradient(0,0,W,180);
+  grad.addColorStop(0,'#1a8a6c');grad.addColorStop(1,'#0e5c49');
+  g.fillStyle=grad;g.fillRect(0,0,W,180);
+  T(o,'工资条',48,86,40,'#ffffff',true);
+  T(o,'WAGE SLIP',48,116,15,'rgba(255,255,255,.62)',false);
+  T(o,m.month.replace('-',' 年 ')+' 月',48,152,24,'rgba(255,255,255,.95)',true);
+  var p=store.profile||{};
+  T(o,p.name||'　',W-48,86,22,'#ffffff',true,'right');
+  T(o,p.company||'',W-48,118,16,'rgba(255,255,255,.75)',false,'right');
+
+  var y=232;
+  T(o,'收入 / ATTENDANCE',48,y,15,'#9aa1ab');y+=36;
+  var dim=daysIn(m.month),daily=dim?pnum(m.base)/dim:0;
+  var items=[
+    ['工资基数','¥'+fmt(m.base)],
+    ['当月天数',dim+' 天'],
+    ['日工资','¥'+fmt(daily)],
+    ['出勤天数',m.full?('满勤（'+dim+' 天）'):(pnum(m.attended)+' 天')],
+    ['应发工资','¥'+fmt(salaryOf(m))]
+  ];
+  for(var i=0;i<items.length;i++){
+    T(o,items[i][0],48,y,21,'#6b7280');
+    T(o,items[i][1],W-48,y,22,'#171a1f',i===items.length-1,'right');
+    y+=46;HR(o,48,y-14,W-48);
+  }
+
+  y+=34;
+  T(o,'借支明细 / ADVANCES',48,y,15,'#9aa1ab');y+=30;
+  if(!rows){
+    T(o,'本月无借支记录',48,y+26,20,'#aeb4bd');
+    y+=80;
+  }else{
+    T(o,'日期',48,y+18,15,'#a3a9b3');
+    T(o,'事由',200,y+18,15,'#a3a9b3');
+    T(o,'金额',W-48,y+18,15,'#a3a9b3',false,'right');
+    y+=34;HR(o,48,y-10,W-48);
+    for(i=0;i<rows;i++){
+      var a=adv[i];
+      T(o,shortDate(a.date)||'—',48,y+22,17,'#6b7280');
+      T(o,cut(o,a.note||'借支',390,17),200,y+22,17,'#2c333b');
+      T(o,'-¥'+fmt(a.amount),W-48,y+22,17,'#cf4038',true,'right');
+      y+=54;
+    }
+  }
+
+  y+=12;HR(o,48,y,W-48,'#e4e9ee');y+=54;
+  T(o,'借支合计',48,y,21,'#6b7280');
+  T(o,'-¥'+fmt(advOf(m)),W-48,y,22,'#cf4038',true,'right');
+  y+=44;
+  g.fillStyle='#f2f8f5';g.fillRect(40,y,W-80,92);
+  T(o,'本月实发',60,y+56,22,'#40474f',true);
+  T(o,'¥ '+fmt(salaryOf(m)-advOf(m)),W-60,y+58,36,'#177d63',true,'right');
+  y+=122;
+
+  HR(o,48,y,W-48,'#eef1f4');
+  T(o,'本表由「记账本」生成 · '+todayStr(),48,y+34,15,'#b0b7c0');
+  T(o,'核对无误请签字确认',W-48,y+34,15,'#b0b7c0',false,'right');
+  return finish(o,y+64);
+}
+
+/* 借条 */
+function makeIOU(a,month,who,company){
+  var o=mkCanvas(750,1300),g=o.g,W=750;
+  g.fillStyle='#177d63';g.fillRect(0,0,W,14);
+  T(o,'借　条',W/2,150,46,'#171a1f',true,'center');
+  T(o,'I O U',W/2,186,15,'#b0b7c0',false,'center');
+  HR(o,48,214,W-48,'#e4e9ee');
+
+  var amt=pnum(a.amount);
+  var y=282,i;
+  var l1=wrap(o,'今借到 '+(company||who||'　　　　　　')+' 人民币（大写）'+rmbUpper(amt)+'，即 ¥'+fmt(amt)+'。',4,W-96,24);
+  for(i=0;i<l1.length;i++){T(o,l1[i],48,y,24,'#2c333b');y+=44;}
+  y+=14;
+  var l2=wrap(o,'事由：'+(a.note||'日常预支')+'。借款日期：'+(a.date||todayStr())+'。',3,W-96,24);
+  for(i=0;i<l2.length;i++){T(o,l2[i],48,y,24,'#2c333b');y+=44;}
+  y+=14;
+  var l3=wrap(o,'本人承诺于最近一次工资结算时一次性归还，或同意从当月工资中直接扣除。',3,W-96,24);
+  for(i=0;i<l3.length;i++){T(o,l3[i],48,y,24,'#2c333b');y+=44;}
+
+  y+=70;
+  T(o,'借款人（签字）：'+((who||'').trim()||'____________'),W-48,y,24,'#171a1f',false,'right');
+  y+=54;
+  T(o,'日期：'+(a.date||todayStr()).replace(/-/g,' / '),W-48,y,22,'#6b7280',false,'right');
+
+  y+=90;HR(o,48,y,W-48,'#eef1f4');
+  T(o,'本借条由「记账本」生成 · 一式一份，签字后生效',48,y+34,15,'#b0b7c0');
+  if(month)T(o,'关联月份：'+month,48,y+58,15,'#b0b7c0');
+  return finish(o,y+88);
+}
+
+/* 垫资报销单 */
+function makeClaim(list,meta){
+  var n=list.length;
+  var o=mkCanvas(750,700+n*56+460),g=o.g,W=750;
+  var grad=g.createLinearGradient(0,0,W,150);
+  grad.addColorStop(0,'#1a8a6c');grad.addColorStop(1,'#0e5c49');
+  g.fillStyle=grad;g.fillRect(0,0,W,150);
+  T(o,'垫资报销单',48,76,38,'#ffffff',true);
+  T(o,'EXPENSE REIMBURSEMENT',48,104,14,'rgba(255,255,255,.6)');
+  T(o,meta.range,W-48,76,17,'rgba(255,255,255,.9)',false,'right');
+  T(o,'共 '+n+' 笔',W-48,106,17,'rgba(255,255,255,.9)',false,'right');
+
+  var y=196;
+  T(o,'报销人',48,y,17,'#98a0ab');
+  T(o,meta.who||'　',112,y,19,'#171a1f',true);
+  T(o,'单位/项目',48,y+34,17,'#98a0ab');
+  T(o,meta.company||'　',132,y+34,19,'#171a1f',true);
+  T(o,'提交日期',424,y,17,'#98a0ab');
+  T(o,todayStr().replace(/-/g,'.'),504,y,19,'#171a1f',true);
+  T(o,'票据',424,y+34,17,'#98a0ab');
+  T(o,meta.photoN?('附 '+meta.photoN+' 张'):'无',466,y+34,19,'#171a1f',true);
+
+  y+=86;
+  var C=[48,112,214,304];
+  g.fillStyle='#f4f6f9';g.fillRect(40,y-24,W-80,40);
+  T(o,'序号',C[0]+4,y+4,14,'#8b929c');
+  T(o,'日期',C[1],y+4,14,'#8b929c');
+  T(o,'类别',C[2],y+4,14,'#8b929c');
+  T(o,'事由',C[3],y+4,14,'#8b929c');
+  T(o,'金额',W-48,y+4,14,'#8b929c',false,'right');
+  y+=40;
+  var tot=0,i;
+  for(i=0;i<n;i++){
+    var e=list[i];tot+=pnum(e.amount);
+    T(o,pad(i+1),C[0]+12,y+22,15,'#8b929c');
+    T(o,shortDate(e.date)||'—',C[1],y+22,15,'#40474f');
+    T(o,e.cat||'其他',C[2],y+22,15,'#12674f');
+    T(o,cut(o,e.note||e.cat||'—',272,15),C[3],y+22,15,'#2c333b');
+    T(o,fmt(e.amount),W-48,y+22,16,'#171a1f',true,'right');
+    y+=56;HR(o,40,y-18,W-40,'#f2f4f7');
+  }
+  HR(o,40,y-4,W-40,'#d8dee5');
+  y+=36;
+  T(o,'合计（'+n+' 笔）',48,y,18,'#6b7280',true);
+  T(o,'¥ '+fmt(tot),W-48,y,26,'#177d63',true,'right');
+  y+=40;
+  T(o,'大写：'+rmbUpper(tot),48,y,17,'#6b7280');
+
+  y+=64;
+  g.fillStyle='#f8fafb';g.fillRect(40,y-30,W-80,156);
+  T(o,'以上款项为本人垫付的项目实际支出，票据真实有效，请核对后办理报销。',48,y+8,17,'#5b6470');
+  y+=58;
+  T(o,'报销人签字：__________',48,y,17,'#8b929c');
+  T(o,'财务审核：__________',410,y,17,'#8b929c');
+  y+=44;
+  T(o,'审批日期：______年____月____日',48,y,17,'#8b929c');
+
+  y+=86;HR(o,48,y,W-48,'#eef1f4');
+  T(o,'本单由「记账本」生成 · '+todayStr(),48,y+34,15,'#b0b7c0');
+  T(o,'微信转发有效',W-48,y+34,15,'#b0b7c0',false,'right');
+  return finish(o,y+64);
+}
 
 /* ---------- 路由 ---------- */
 function route(){
@@ -188,6 +516,8 @@ function route(){
   var p=h.split('/');
   var r=p[1]||'list';
   if(r==='edit'){renderEdit(p[2]||'new');}
+  else if(r==='exp'){renderExp();}
+  else if(r==='exp-edit'){renderExpEdit(p[2]||'new');}
   else if(r==='summary'){renderSummary();}
   else if(r==='settings'){renderSettings();}
   else {r='list';renderList();}
@@ -218,7 +548,7 @@ function renderList(){
       var kk=keys[i],m=store.months[kk],s=salaryOf(m),a=advOf(m);
       h+='<div class="mcard" data-k="'+kk+'">'
         +'<div class="mon">'+kk.split('-')[1]+'<span>月</span></div>'
-        +'<div class="mid"><div class="t1">'+(m.full?'满勤':('出勤 '+trimNum(m.attended)+' / '+daysIn(kk)+' 天'))+'</div>'
+        +'<div class="mid"><div class="t1">'+(m.full?'满勤':('出勤 '+pnum(m.attended)+' / '+daysIn(kk)+' 天'))+'</div>'
         +'<div class="t2">应发 ¥'+fmt(s)+(m.advances.length?('　借支 '+m.advances.length+' 笔 ¥'+fmt(a)):'')+'</div></div>'
         +'<div class="net"><b>'+fmt(s-a)+'</b><i>实发</i></div></div>';
     }
@@ -233,7 +563,6 @@ function renderList(){
     cards[i].onclick=function(){location.hash='#/edit/'+this.getAttribute('data-k');};
   }
 }
-function trimNum(v){v=pnum(v);return (Math.round(v)===v)?(''+v):(''+v);}
 
 /* ---------- 编辑页 ---------- */
 function renderEdit(key){
@@ -252,7 +581,7 @@ function renderEdit(key){
   h+='<label class="field"><span>月份</span><input type="month" id="f-month" value="'+d.month+'"></label>';
   h+='<label class="field"><span>工资基数</span><input type="number" id="f-base" inputmode="decimal" step="0.01" value="'+d.base+'"></label>';
   h+='<label class="field"><span>是否满勤</span><span class="sw"><input type="checkbox" id="f-full"'+(d.full?' checked':'')+'><i></i></span></label>';
-  h+='<label class="field" id="row-days"><span>考勤天数</span><input type="number" id="f-days" inputmode="decimal" step="1" min="0" value="'+trimNum(d.attended)+'"></label>';
+  h+='<label class="field" id="row-days"><span>考勤天数</span><input type="number" id="f-days" inputmode="decimal" step="1" min="0" value="'+pnum(d.attended)+'"></label>';
   h+='<div class="calc">';
   h+='<div class="ln"><span>当月天数</span><b id="c-dim">-</b></div>';
   h+='<div class="ln"><span>日工资（基数 ÷ 当月天数）</span><b id="c-daily">¥0.00</b></div>';
@@ -265,6 +594,9 @@ function renderEdit(key){
   h+='<div class="ln"><span>借支合计</span><b id="t-adv">¥0.00</b></div>';
   h+='<div class="ln big"><span>本月实发</span><b id="t-net">¥0.00</b></div>';
   h+='</div>';
+  if(!d.isNew){
+    h+='<button class="btn line" id="mk-slip">生成工资条图片（可发微信）</button>';
+  }
   h+='<button class="btn primary" id="save">保 存</button>';
   if(!d.isNew)h+='<button class="btn danger" id="del">删除本月记录</button>';
   h+='<div style="height:18px"></div>';
@@ -284,7 +616,8 @@ function renderAdv(){
       +'<div class="adv-top"><input type="date" class="a-date" value="'+esc(a.date||'')+'">'
       +'<input type="number" class="a-amt" inputmode="decimal" step="0.01" placeholder="金额" value="'+(pnum(a.amount)?a.amount:'')+'">'
       +'<button class="x" data-del="'+i+'">✕</button></div>'
-      +'<input type="text" class="a-note" placeholder="备注，如：生活费 / 预支" value="'+esc(a.note||'')+'">'
+      +'<input type="text" class="a-note" placeholder="事由，如：生活费 / 预支" value="'+esc(a.note||'')+'">'
+      +'<div class="adv-foot"><button class="iou" data-iou="'+i+'">生成借条</button></div>'
       +'</div>';
   }
   box.innerHTML=h;
@@ -299,14 +632,14 @@ function bindEdit(){
     draft.month=v;
     var dim=daysIn(v);
     if(pnum(draft.attended)>dim)draft.attended=dim;
-    var fd=$('f-days');if(fd)fd.value=trimNum(draft.attended);
+    var fd=$('f-days');if(fd)fd.value=pnum(draft.attended);
     updateCalc();
   };
   $('f-base').oninput=function(){draft.base=this.value;updateCalc();};
   $('f-full').onchange=function(){draft.full=!!this.checked;updateCalc();};
   $('f-days').oninput=function(){draft.attended=this.value;updateCalc();};
   $('add-adv').onclick=function(){
-    draft.advances.push({id:'a'+Math.random().toString(36).slice(2,9),date:todayStr(),amount:'',note:''});
+    draft.advances.push({id:uid('a'),date:todayStr(),amount:'',note:''});
     renderAdv();updateCalc();
   };
   var box=$('adv-box');
@@ -326,8 +659,23 @@ function bindEdit(){
       var i=parseInt(t.getAttribute('data-del'),10);
       draft.advances.splice(i,1);
       renderAdv();updateCalc();
+      return;
+    }
+    if(t.getAttribute&&t.getAttribute('data-iou')!==null){
+      var j=parseInt(t.getAttribute('data-iou'),10),a=draft.advances[j];
+      if(!a||!pnum(a.amount)){alert('先填金额再生成借条');return;}
+      var o=makeIOU(a,draft.month,(store.profile||{}).name,(store.profile||{}).company);
+      shareImage(o.c.toDataURL('image/png'),'借条-'+fmt(a.amount)+'.png');
     }
   });
+  if($('mk-slip')){
+    $('mk-slip').onclick=function(){
+      var m=store.months[draft.origMonth];
+      if(!m){alert('请先保存本月记录');return;}
+      var o=makePaySlip(m);
+      shareImage(o.c.toDataURL('image/png'),'工资条-'+m.month+'.png');
+    };
+  }
   $('save').onclick=doSave;
   if($('del'))$('del').onclick=function(){
     var k=draft.origMonth||draft.month;
@@ -368,13 +716,189 @@ function doSave(){
   for(var i=0;i<d.advances.length;i++){
     var a=d.advances[i],amt=pnum(a.amount);
     if(!(amt>0))continue;
-    clean.advances.push({id:a.id||('a'+Math.random().toString(36).slice(2,9)),date:a.date||'',amount:r2(amt),note:(a.note||'').trim()});
+    clean.advances.push({id:a.id||uid('a'),date:a.date||'',amount:r2(amt),note:(a.note||'').trim()});
   }
   if(d.origMonth&&d.origMonth!==d.month)delete store.months[d.origMonth];
   store.months[d.month]=clean;
   if(!persist())return;
   listYear=parseInt(d.month.split('-')[0],10);
   location.replace('#/list');
+}
+
+/* ---------- 垫资台账 ---------- */
+function renderExp(){
+  var t=expTotals();
+  var list=store.expenses.filter(function(e){
+    if(expFilter==='undone')return !e.done;
+    if(expFilter==='done')return !!e.done;
+    return true;
+  });
+  var h='';
+  h+='<div class="hd"><div style="width:34px"></div><h1>垫资报销</h1><button class="iconbtn" id="e-new">＋</button></div>';
+  h+='<div class="hero"><div class="lbl">未报销合计</div><div class="num">¥ '+fmt(t.un)+'</div><div class="meta"><span>待报 '+t.unN+' 笔</span><span>已报 ¥'+fmt(t.dn)+'</span><span>已报 '+t.dnN+' 笔</span></div></div>';
+  h+='<div class="seg"><button data-f="undone">未报销</button><button data-f="done">已报销</button><button data-f="all">全部</button></div>';
+
+  if(!list.length){
+    h+='<div class="empty">这里还没有记录<br>点右上角「＋」记一笔垫付的费用</div>';
+  }else{
+    h+='<div class="card">';
+    for(var i=0;i<list.length;i++){
+      var e=list[i],on=!!selExp[e.id];
+      h+='<div class="er'+(e.done?' done':'')+'" data-id="'+e.id+'">'
+        +(e.done?'<div class="ck" style="opacity:.35">·</div>':'<div class="ck'+(on?' on':'')+'" data-ck="'+e.id+'">'+(on?'✓':'')+'</div>')
+        +'<div class="e-mid"><div class="e-t1">'+esc(e.note||e.cat)+'<span class="chip'+(e.done?' gray':'')+'">'+(e.done?'已报销':e.cat)+'</span></div>'
+        +'<div class="e-t2">'+shortDate(e.date)+(e.photo?'　📎 有票据':'')+(e.done&&e.doneDate?('　报销于 '+shortDate(e.doneDate)):'')+'</div></div>'
+        +'<div class="e-amt">'+fmt(e.amount)+'</div>'
+        +(e.photo?'<img class="thumb" src="'+e.photo+'">':'')
+        +'</div>';
+    }
+    h+='</div>';
+    var sel=selExpList();
+    var selSum=0;
+    for(i=0;i<sel.length;i++)selSum+=pnum(sel[i].amount);
+    h+='<div class="spacer"></div>';
+    h+='<div class="act"><div class="sum">已选 '+sel.length+' 笔<b>¥'+fmt(selSum)+'</b></div>'
+      +'<button id="e-done">标记已报</button>'
+      +'<button class="main" id="e-claim">生成报销单</button></div>';
+  }
+  $('app').innerHTML=h;
+
+  $('e-new').onclick=function(){location.hash='#/exp-edit/new';};
+  var segs=document.querySelectorAll('.seg button');
+  for(i=0;i<segs.length;i++){
+    segs[i].className=(segs[i].getAttribute('data-f')===expFilter?'on':'');
+    segs[i].onclick=function(){expFilter=this.getAttribute('data-f');selExp={};renderExp();};
+  }
+  var cks=document.querySelectorAll('.ck[data-ck]');
+  for(i=0;i<cks.length;i++){
+    cks[i].onclick=function(ev){
+      ev.stopPropagation();
+      var id=this.getAttribute('data-ck');
+      if(selExp[id])delete selExp[id];else selExp[id]=1;
+      renderExp();
+    };
+  }
+  var rows=document.querySelectorAll('.er');
+  for(i=0;i<rows.length;i++){
+    rows[i].onclick=function(){location.hash='#/exp-edit/'+this.getAttribute('data-id');};
+  }
+  if($('e-claim')){
+    $('e-claim').onclick=function(){
+      var sel=selExpList();
+      if(!sel.length){alert('先勾选要报销的条目');return;}
+      var photoN=0,minD='',maxD='',tot=0;
+      for(var i=0;i<sel.length;i++){
+        if(sel[i].photo)photoN++;
+        tot+=pnum(sel[i].amount);
+        var d=sel[i].date||'';
+        if(d&&(!minD||d<minD))minD=d;
+        if(d&&(!maxD||d>maxD))maxD=d;
+      }
+      var o=makeClaim(sel,{
+        who:(store.profile||{}).name||'',
+        company:(store.profile||{}).company||'',
+        photoN:photoN,
+        range:(minD?shortDate(minD):'')+(maxD&&maxD!==minD?(' — '+shortDate(maxD)):'')
+      });
+      shareImage(o.c.toDataURL('image/png'),'垫资报销单-'+todayStr()+'.png');
+    };
+  }
+  if($('e-done')){
+    $('e-done').onclick=function(){
+      var sel=selExpList();
+      if(!sel.length){alert('先勾选要标记的条目');return;}
+      if(!confirm('把这 '+sel.length+' 笔标记为已报销？'))return;
+      for(var i=0;i<sel.length;i++){sel[i].done=true;sel[i].doneDate=todayStr();}
+      selExp={};persist();renderExp();
+    };
+  }
+}
+function selExpList(){
+  var out=[];
+  for(var i=0;i<store.expenses.length;i++){
+    if(selExp[store.expenses[i].id])out.push(store.expenses[i]);
+  }
+  out.sort(function(a,b){return (a.date||'').localeCompare(b.date||'');});
+  return out;
+}
+
+/* ---------- 垫资编辑 ---------- */
+function renderExpEdit(id){
+  if(id==='new'){
+    expDraft={id:uid('e'),date:todayStr(),amount:'',cat:'材料',note:'',photo:'',done:false,doneDate:'',isNew:true};
+  }else{
+    var e=expById(id);
+    if(!e){location.hash='#/exp';return;}
+    expDraft=JSON.parse(JSON.stringify(e));expDraft.isNew=false;
+  }
+  var d=expDraft,h='';
+  h+='<div class="hd"><button class="iconbtn" id="back">‹</button><h1>'+(d.isNew?'记一笔垫资':'编辑垫资')+'</h1><div style="width:34px"></div></div>';
+  h+='<div class="card">';
+  h+='<label class="field"><span>日期</span><input type="date" id="x-date" value="'+esc(d.date)+'"></label>';
+  h+='<label class="field"><span>金额</span><input type="number" id="x-amt" inputmode="decimal" step="0.01" placeholder="0.00" value="'+(pnum(d.amount)?d.amount:'')+'"></label>';
+  h+='<label class="field"><span>类别</span><select id="x-cat">';
+  for(var i=0;i<CATS.length;i++)h+='<option value="'+CATS[i]+'"'+(d.cat===CATS[i]?' selected':'')+'>'+CATS[i]+'</option>';
+  h+='</select></label>';
+  h+='<label class="field"><span>已报销</span><span class="sw"><input type="checkbox" id="x-done"'+(d.done?' checked':'')+'><i></i></span></label>';
+  h+='<div style="padding:12px 0"><input type="text" class="wide" id="x-note" placeholder="事由，如：买水泥 / 打车去工地" value="'+esc(d.note||'')+'"></div>';
+  h+='</div>';
+  h+='<div class="sec-t">票据照片（可选）</div>';
+  h+='<div class="card" style="padding:14px"><div class="photo-box" id="x-photo">'+(d.photo?'<img src="'+d.photo+'">':'点这里拍照或从相册选一张收据/发票')+'</div>';
+  h+='<div class="hint" style="margin:8px 0 0">照片会压缩后存在本机，不上传任何服务器。</div></div>';
+  h+='<input type="file" id="x-file" accept="image/*" style="display:none">';
+  h+='<button class="btn primary" id="x-save">保 存</button>';
+  if(!d.isNew)h+='<button class="btn danger" id="x-del">删除这条记录</button>';
+  if(d.photo)h+='<button class="btn ghost" id="x-rmphoto">删除票据照片</button>';
+  h+='<div style="height:18px"></div>';
+  $('app').innerHTML=h;
+
+  $('back').onclick=function(){location.hash='#/exp';};
+  $('x-date').onchange=function(){d.date=this.value;};
+  $('x-amt').oninput=function(){d.amount=this.value;};
+  $('x-cat').onchange=function(){d.cat=this.value;};
+  $('x-done').onchange=function(){d.done=!!this.checked;if(d.done&&!d.doneDate)d.doneDate=todayStr();};
+  $('x-note').oninput=function(){d.note=this.value;};
+  $('x-photo').onclick=function(){ $('x-file').click(); };
+  $('x-file').onchange=function(){
+    var f=this.files&&this.files[0];
+    if(!f)return;
+    var fr=new FileReader();
+    fr.onload=function(){
+      var img=new Image();
+      img.onload=function(){
+        var max=900,w=img.width,h2=img.height;
+        if(w>max||h2>max){var k=max/Math.max(w,h2);w=Math.round(w*k);h2=Math.round(h2*k);}
+        var cv=document.createElement('canvas');cv.width=w;cv.height=h2;
+        cv.getContext('2d').drawImage(img,0,0,w,h2);
+        d.photo=cv.toDataURL('image/jpeg',0.55);
+        renderExpEdit(d.id==='new'?'new':d.id);
+        $('x-photo').innerHTML='<img src="'+d.photo+'">';
+      };
+      img.src=fr.result;
+    };
+    fr.readAsDataURL(f);
+  };
+  if($('x-rmphoto'))$('x-rmphoto').onclick=function(){d.photo='';saveExp();};
+  $('x-save').onclick=saveExp;
+  if($('x-del'))$('x-del').onclick=function(){
+    if(!confirm('确定删除这条垫资记录吗？'))return;
+    store.expenses=store.expenses.filter(function(x){return x.id!==d.id;});
+    persist();location.replace('#/exp');
+  };
+}
+function saveExp(){
+  var d=expDraft;
+  var amt=pnum(d.amount);
+  if(!(amt>0)){alert('请填写金额');return;}
+  var rec={id:d.id,date:d.date||todayStr(),amount:r2(amt),cat:d.cat||'其他',note:(d.note||'').trim(),photo:d.photo||'',done:!!d.done,doneDate:d.done?(d.doneDate||todayStr()):''};
+  var found=false;
+  for(var i=0;i<store.expenses.length;i++){
+    if(store.expenses[i].id===rec.id){store.expenses[i]=rec;found=true;break;}
+  }
+  if(!found)store.expenses.push(rec);
+  store.expenses.sort(function(a,b){return (b.date||'').localeCompare(a.date||'');});
+  if(!persist())return;
+  location.replace('#/exp');
 }
 
 /* ---------- 汇总页 ---------- */
@@ -391,6 +915,7 @@ function renderSummary(){
     inc+=s;adv+=a;n++;
     rows+='<div class="tr"><div class="c1">'+k.replace('-','.')+'</div><div class="c2">'+fmt(s)+'</div><div class="c3">'+(a?fmt(a):'—')+'</div><div class="c4">'+fmt(s-a)+'</div></div>';
   }
+  var et=expTotals();
   var h='';
   h+='<div class="hd"><div style="width:34px"></div><h1>区间汇总</h1><div style="width:34px"></div></div>';
   h+='<div class="card" style="padding:2px 14px 12px">';
@@ -406,6 +931,10 @@ function renderSummary(){
   }else{
     h+='<div class="empty">该区间内没有记录</div>';
   }
+  h+='<div class="sec-t">垫资（全周期）</div>';
+  h+='<div class="card"><div class="ln"><span>未报销</span><b style="color:#cf4038">¥'+fmt(et.un)+'</b></div>';
+  h+='<div class="ln"><span>已报销</span><b>¥'+fmt(et.dn)+'</b></div>';
+  h+='<div class="ln big"><span>累计垫付</span><b>¥'+fmt(et.un+et.dn)+'</b></div></div>';
   $('app').innerHTML=h;
   $('s-from').onchange=function(){if(this.value){sumFrom=this.value;renderSummary();}};
   $('s-to').onchange=function(){if(this.value){sumTo=this.value;renderSummary();}};
@@ -413,11 +942,20 @@ function renderSummary(){
 
 /* ---------- 设置页 ---------- */
 function renderSettings(){
+  var p=store.profile||{name:'',company:''};
+  var photoN=store.expenses.filter(function(e){return !!e.photo;}).length;
   var h='';
   h+='<div class="hd"><div style="width:34px"></div><h1>设置</h1><div style="width:34px"></div></div>';
+  h+='<div class="card"><div class="sec-t" style="margin:12px 0 6px">工资条 / 报销单信息</div>';
+  h+='<label class="field"><span>姓名</span><input type="text" id="p-name" placeholder="用于单据落款" value="'+esc(p.name)+'"></label>';
+  h+='<label class="field"><span>单位 / 项目</span><input type="text" id="p-company" placeholder="选填" value="'+esc(p.company)+'"></label>';
+  h+='<button class="btn ghost" style="width:100%;margin:10px 0 12px" id="p-save">保存</button></div>';
   h+='<div class="card"><label class="field"><span>默认工资基数</span><input type="number" id="s-base" inputmode="decimal" step="0.01" value="'+store.base+'"></label>';
   h+='<div class="hint" style="margin:10px 0 12px">新增月份时自动带入这个金额；修改它不会影响已保存的月份。</div>';
   h+='<button class="btn ghost" style="width:100%;margin:0 0 12px" id="s-savebase">保存基数</button></div>';
+  h+='<div class="card"><div class="sec-t" style="margin:12px 0 10px">票据照片</div>';
+  h+='<div class="hint" style="margin:0 0 10px">当前有 '+photoN+' 张照片存在本机（已压缩，约 60–120 KB/张）。照片多的时候可以在这里清理，记录本身不会删。</div>';
+  h+='<button class="btn ghost" style="width:100%;margin:0 0 12px" id="s-rmphoto">清空所有票据照片</button></div>';
   h+='<div class="card"><div class="sec-t" style="margin:12px 0 10px">数据备份</div>';
   h+='<button class="btn ghost" style="width:100%;margin:0 0 10px" id="s-backup">备份数据到文件</button>';
   h+='<button class="btn ghost" style="width:100%;margin:0 0 10px" id="s-restore">从备份文件恢复</button>';
@@ -425,21 +963,26 @@ function renderSettings(){
   h+='<div class="hint" id="s-msg" style="margin:0 0 6px"></div></div>';
   h+='<div class="card"><div class="sec-t" style="margin:12px 0 8px">计算规则</div>';
   h+='<div class="hint" style="margin:0 0 12px">满勤：应发 = 工资基数。<br>不满勤：日工资 = 工资基数 ÷ 当月天数（28/29/30/31 天按自然月取），应发 = 日工资 × 考勤天数。<br>本月实发 = 应发工资 − 当月借支合计。</div></div>';
-  h+='<div class="hint" style="text-align:center;margin-top:18px">记账本 v1.0　数据保存在本机</div>';
+  h+='<div class="hint" style="text-align:center;margin-top:18px">记账本 v2.0　数据保存在本机</div>';
   $('app').innerHTML=h;
+
+  $('p-save').onclick=function(){
+    store.profile={name:$('p-name').value.trim(),company:$('p-company').value.trim()};
+    persist();
+    var m=$('s-msg');if(m)m.textContent='单据信息已保存';
+  };
   $('s-savebase').onclick=function(){
     var v=pnum($('s-base').value);
     if(!(v>0)){alert('请输入大于 0 的金额');return;}
     store.base=v;persist();
     var m=$('s-msg');if(m)m.textContent='默认工资基数已保存为 ¥'+fmt(v);
   };
-/* ---- 备份：优先原生桥（安卓 / iOS），否则提示不支持 ---- */
-  function iosBridge(n){
-    try{
-      if(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers[n])return window.webkit.messageHandlers[n];
-    }catch(e){}
-    return null;
-  }
+  $('s-rmphoto').onclick=function(){
+    if(!confirm('清空所有票据照片？记录本身会保留。'))return;
+    for(var i=0;i<store.expenses.length;i++)store.expenses[i].photo='';
+    persist();renderSettings();
+    var m=$('s-msg');if(m)m.textContent='票据照片已清空';
+  };
   $('s-backup').onclick=function(){
     var msg=$('s-msg'),json=JSON.stringify(store),ih=iosBridge('backup');
     if(ih){
@@ -492,8 +1035,8 @@ function renderSettings(){
     inp.click();
   };
   $('s-clear').onclick=function(){
-    if(!confirm('会删除全部月份记录且无法撤销，确定吗？'))return;
-    store={v:1,base:store.base,months:{}};
+    if(!confirm('会删除全部月份记录和垫资记录且无法撤销，确定吗？'))return;
+    store={v:2,base:store.base,profile:store.profile,months:{},expenses:[]};
     persist();
     var msg=$('s-msg');if(msg)msg.textContent='已清空';
   };
