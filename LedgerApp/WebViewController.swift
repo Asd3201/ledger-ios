@@ -20,7 +20,7 @@ final class WebViewController: UIViewController {
         let ucc = WKUserContentController()
         ucc.add(self, name: "backup")
         ucc.add(self, name: "shareImage")
-        ucc.add(photoBridge, contentWorld: .page, name: "fs")    // 票据原图读写（带返回值）
+        ucc.addScriptMessageHandler(photoBridge, contentWorld: .page, name: "fs")   // 票据原图读写（带返回值）
         conf.userContentController = ucc
 
         let wv = WKWebView(frame: view.bounds, configuration: conf)
