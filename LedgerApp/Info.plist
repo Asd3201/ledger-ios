@@ -42,5 +42,11 @@
 	<true/>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSCameraUsageDescription</key>
+	<string>用于拍摄收据、发票作为垫资报销的票据凭证，照片只保存在本机。</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>用于从相册选择收据照片作为票据凭证，照片只保存在本机。</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>用于把生成的工资条、报销单图片保存到相册。</string>
 </dict>
 </plist>
