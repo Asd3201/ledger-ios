@@ -18,6 +18,7 @@ final class WebViewController: UIViewController {
         conf.websiteDataStore = WKWebsiteDataStore.default()   // 持久化 localStorage
         let ucc = WKUserContentController()
         ucc.add(self, name: "backup")
+        ucc.add(self, name: "shareImage")
         conf.userContentController = ucc
 
         let wv = WKWebView(frame: view.bounds, configuration: conf)
@@ -91,8 +92,41 @@ final class WebViewController: UIViewController {
 extension WebViewController: WKScriptMessageHandler {
     func userContentController(_ userContentController: WKUserContentController,
                                didReceive message: WKScriptMessage) {
-        guard message.name == "backup", let json = message.body as? String else { return }
-        exportBackup(json)
+        if message.name == "backup", let json = message.body as? String {
+            exportBackup(json)
+            return
+        }
+        if message.name == "shareImage", let dict = message.body as? [String: Any],
+           let dataUrl = dict["dataUrl"] as? String {
+            let name = (dict["filename"] as? String) ?? "记账本.png"
+            exportImage(dataUrl: dataUrl, filename: name)
+        }
+    }
+
+    /// 网页画布导出的 PNG（base64）→ 临时文件 → 系统分享面板（可选微信）
+    private func exportImage(dataUrl: String, filename: String) {
+        var b64 = dataUrl
+        if let range = b64.range(of: "base64,") {
+            b64 = String(b64[range.upperBound...])
+        }
+        guard let data = Data(base64Encoded: b64, options: .ignoreUnknownCharacters),
+              let image = UIImage(data: data) else {
+            let a = UIAlertController(title: "出图失败", message: "图片数据无法解析", preferredStyle: .alert)
+            a.addAction(UIAlertAction(title: "好", style: .default))
+            present(a, animated: true)
+            return
+        }
+        let safeName = filename.replacingOccurrences(of: "/", with: "-")
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(safeName)
+        do {
+            try data.write(to: url, options: .atomic)
+            _ = image
+            presentShare(url)
+        } catch {
+            let a = UIAlertController(title: "保存失败", message: error.localizedDescription, preferredStyle: .alert)
+            a.addAction(UIAlertAction(title: "好", style: .default))
+            present(a, animated: true)
+        }
     }
 }
 
