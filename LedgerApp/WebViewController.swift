@@ -5,6 +5,7 @@ import WebKit
 final class WebViewController: UIViewController {
 
     private var webView: WKWebView!
+    private let photoBridge = PhotoBridge()
 
     private let bg = UIColor(red: 0.949, green: 0.957, blue: 0.969, alpha: 1)
 
@@ -19,6 +20,7 @@ final class WebViewController: UIViewController {
         let ucc = WKUserContentController()
         ucc.add(self, name: "backup")
         ucc.add(self, name: "shareImage")
+        ucc.add(photoBridge, name: "fs")                        // 票据原图读写
         conf.userContentController = ucc
 
         let wv = WKWebView(frame: view.bounds, configuration: conf)
@@ -71,9 +73,7 @@ final class WebViewController: UIViewController {
             try json.data(using: .utf8)?.write(to: url, options: .atomic)
             presentShare(url)
         } catch {
-            let a = UIAlertController(title: "备份失败", message: error.localizedDescription, preferredStyle: .alert)
-            a.addAction(UIAlertAction(title: "好", style: .default))
-            present(a, animated: true)
+            alert("备份失败", error.localizedDescription)
         }
     }
 
@@ -84,6 +84,38 @@ final class WebViewController: UIViewController {
             pop.sourceRect = CGRect(x: view.bounds.midX, y: view.bounds.maxY - 80, width: 1, height: 1)
         }
         present(ac, animated: true)
+    }
+
+    private func alert(_ title: String, _ body: String) {
+        let a = UIAlertController(title: title, message: body, preferredStyle: .alert)
+        a.addAction(UIAlertAction(title: "好", style: .default))
+        present(a, animated: true)
+    }
+
+    /// 网页画布导出的图片（base64）→ 临时文件 → 系统分享面板（可选微信）
+    private func exportImage(dataUrl: String, filename: String) {
+        var b64 = dataUrl
+        if let range = b64.range(of: "base64,") {
+            b64 = String(b64[range.upperBound...])
+        }
+        guard let data = Data(base64Encoded: b64, options: .ignoreUnknownCharacters),
+              let image = UIImage(data: data) else {
+            alert("出图失败", "图片数据无法解析")
+            return
+        }
+        // 按真实图片类型决定扩展名，避免微信/相册识别成损坏文件
+        let ext = PhotoBridge.isJPEG(data) ? "jpg" : "png"
+        var base = filename
+        if let dot = base.lastIndex(of: ".") { base = String(base[base.startIndex..<dot]) }
+        let safeName = (base.isEmpty ? "记账本" : base).replacingOccurrences(of: "/", with: "-") + "." + ext
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(safeName)
+        do {
+            try data.write(to: url, options: .atomic)
+            _ = image
+            presentShare(url)
+        } catch {
+            alert("保存失败", error.localizedDescription)
+        }
     }
 }
 
@@ -102,30 +134,77 @@ extension WebViewController: WKScriptMessageHandler {
             exportImage(dataUrl: dataUrl, filename: name)
         }
     }
+}
 
-    /// 网页画布导出的 PNG（base64）→ 临时文件 → 系统分享面板（可选微信）
-    private func exportImage(dataUrl: String, filename: String) {
-        var b64 = dataUrl
-        if let range = b64.range(of: "base64,") {
-            b64 = String(b64[range.upperBound...])
-        }
-        guard let data = Data(base64Encoded: b64, options: .ignoreUnknownCharacters),
-              let image = UIImage(data: data) else {
-            let a = UIAlertController(title: "出图失败", message: "图片数据无法解析", preferredStyle: .alert)
-            a.addAction(UIAlertAction(title: "好", style: .default))
-            present(a, animated: true)
+// MARK: - 票据原图：存 Documents/Photos，按需读回 base64
+
+final class PhotoBridge: NSObject, WKScriptMessageHandlerWithReply {
+
+    private lazy var dir: URL = {
+        let d = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("Photos", isDirectory: true)
+        try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true)
+        return d
+    }()
+
+    static func isJPEG(_ data: Data) -> Bool {
+        guard data.count > 2 else { return false }
+        return data[0] == 0xFF && data[1] == 0xD8
+    }
+
+    private static func stripPrefix(_ s: String) -> String {
+        if let r = s.range(of: "base64,") { return String(s[r.upperBound...]) }
+        return s
+    }
+
+    func userContentController(_ userContentController: WKUserContentController,
+                               didReceive message: WKScriptMessage,
+                               replyHandler: @escaping (Any?, String?) -> Void) {
+        guard let body = message.body as? [String: Any],
+              let op = body["op"] as? String else {
+            replyHandler(nil, "参数错误")
             return
         }
-        let safeName = filename.replacingOccurrences(of: "/", with: "-")
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent(safeName)
-        do {
-            try data.write(to: url, options: .atomic)
-            _ = image
-            presentShare(url)
-        } catch {
-            let a = UIAlertController(title: "保存失败", message: error.localizedDescription, preferredStyle: .alert)
-            a.addAction(UIAlertAction(title: "好", style: .default))
-            present(a, animated: true)
+        let id = (body["id"] as? String) ?? ""
+
+        switch op {
+        case "save":
+            guard !id.isEmpty, let dataUrl = body["data"] as? String else {
+                replyHandler(nil, "参数错误"); return
+            }
+            guard let data = Data(base64Encoded: PhotoBridge.stripPrefix(dataUrl),
+                                  options: .ignoreUnknownCharacters) else {
+                replyHandler(nil, "图片解码失败"); return
+            }
+            do {
+                try data.write(to: dir.appendingPathComponent(id + ".jpg"), options: .atomic)
+                let info: [String: Any] = ["ok": true, "bytes": data.count]
+                replyHandler(info, nil)
+            } catch {
+                replyHandler(nil, error.localizedDescription)
+            }
+
+        case "load":
+            guard !id.isEmpty else { replyHandler("", nil); return }
+            if let data = try? Data(contentsOf: dir.appendingPathComponent(id + ".jpg")) {
+                replyHandler(data.base64EncodedString(), nil)
+            } else {
+                replyHandler("", nil)
+            }
+
+        case "del":
+            guard !id.isEmpty else { replyHandler(["ok": true], nil); return }
+            try? FileManager.default.removeItem(at: dir.appendingPathComponent(id + ".jpg"))
+            replyHandler(["ok": true], nil)
+
+        case "clear":
+            let items = (try? FileManager.default.contentsOfDirectory(at: dir,
+                                                                     includingPropertiesForKeys: nil)) ?? []
+            for u in items { try? FileManager.default.removeItem(at: u) }
+            replyHandler(["ok": true], nil)
+
+        default:
+            replyHandler(nil, "未知操作")
         }
     }
 }
